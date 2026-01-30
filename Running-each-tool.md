@@ -23,14 +23,13 @@ print(df)
 from enzymetk.predict_catalyticsite_step import ActiveSitePred
 from enzymetk.save_step import Save
 import pandas as pd
-
 num_threads = 1
 id_col = 'Entry'
 seq_col = 'Sequence'
 rows = [['AXE2', 'MKIGSGEKLLFIGDSITDCGRARPEGEGSFGALGTGYVAYVVGLLQAVYPELGIRVVNKGISGNTVRDLKARWEEDVIAQKPDWVSIMIGINDVWRQYDLPFMKEKHVYLDEYEATLRSLVLETKPLVKGIILMTPFYIEGNEQDPMRRTMDQYGRVVKQIAEETNSLFVDTQAAFNEVLKTLYPAALAWDRVHPSVAGHMILARAFLREIGFEWVRSR'], 
         ['H7C0D0', 'XRAHREIKDIFYKAIQKRRQSQEKIDDILQTLLDATYKDGRPLTDDEVAGMLIGLLLAGQHTSSTTSAWMGFFLARDKTLQKKCYLEQKTVCGENLPPLTYDQLKDLNLLDRCIKETLRLRPPIMIMMRMARTPQTVAGYTIPPGHQDNPASGEKFAYVPFGAGRHRCIGENFAYVQIKTIWSTMLRLYEFDLIDGYFPTVNYTTMIHTPENPVIRYKRRSK']]
 df = pd.DataFrame(rows, columns=[id_col, seq_col])
+df = (df << (ActiveSitePred(id_col, seq_col, num_threads, tmp_dir='tmp/') >> Save('squidly_as_pred_XXXX.pkl')))
 print(df)
-df << (ActiveSitePred(id_col, seq_col, num_threads, tmp_dir='tmp/') >> Save('squidly_as_pred_XXXX.pkl'))
 
 ```
