@@ -7,7 +7,13 @@ reaction_similarity
 substrate_similarity
 
 ```
+## Squidly
 
+### Either venv or conda
+```
+pip install squidly
+squidly install # Installs models
+```
 ## Metagenomics pipeline
 
 ```
