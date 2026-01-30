@@ -1,4 +1,96 @@
 All installations for conda or venv can be found either in the source code or in the `conda_env` folder. But I have added here for making life easier too. Tested on linux systems and where possible Colab as well. Please add edits for running in other envs!
+## Work with the main installation
+
+```
+ChemBERTA
+reaction_similarity
+substrate_similarity
+
+```
+
+## Metagenomics pipeline
+
+```
+# Metagenomics
+conda create -n metagenomics -c conda-forge python=3.10.14 -y
+conda activate metagenomics
+conda install -c conda-forge -c bioconda -c defaults prokka -y
+conda install -c conda-forge -c bioconda mmseqs2 -y
+git clone https://github.com/rrwick/Porechop.git
+# Also install porechop
+cd Porechop
+make
+./porechop-runner.py -h
+# Add to path 
+echo export PATH=$PATH:$PWD >> ~/.bashrc 
+# Move back one before getting sratoolkit
+cd ..
+# Sratoolkit
+wget https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/3.1.1/sratoolkit.3.1.1-ubuntu64.tar.gz
+tar -vxzf sratoolkit.3.1.1-ubuntu64.tar.gz
+echo export PATH=$PATH:$PWD/bin >> ~/.bashrc 
+source ~/.bashrc
+
+```
+## Foldseek and mmseqs
+
+### Conda
+```
+conda install -c conda-forge -c bioconda foldseek -y
+conda install -c conda-forge -c bioconda mmseqs2 -y
+```
+
+## Diamond BLAST
+
+### Conda
+```
+conda install -c bioconda -c conda-forge diamond -y
+conda update diamond
+```
+### Direct
+## Fasttree
+
+### Direct
+
+```
+wget https://morgannprice.github.io/fasttree/FastTree -O FastTree
+chmod +x FastTree
+echo export PATH=$PATH:$PWD/bin >> ~/.bashrc 
+source ~/.bashrc
+```
+
+## Custalomega
+
+### Direct installation
+```
+wget http://www.clustal.org/omega/clustalo-1.2.4-Ubuntu-x86_64 -O clustalo
+chmod +x clustalo
+echo export PATH=$PATH:$PWD/bin >> ~/.bashrc 
+source ~/.bashrc
+```
+## unimol
+
+### Venv
+```
+# Create virtual environment using uv
+uv venv unimol --python 3.11
+
+# Activate the virtual environment
+source unimol/bin/activate
+
+# Install packages using uv
+uv pip install unimol_tools
+uv pip install huggingface_hub
+```
+
+### Conda
+```
+conda create -n unimol --channel conda-forge python=3.11 -y
+conda activate unimol
+pip install unimol_tools
+pip install huggingface_hub
+
+```
 
 ## Boltz2 and Chai use the same docko env
 ```
@@ -11,4 +103,86 @@ pip install docko
 pip install cuequivariance
 pip install cuequivariance-torch
 pip install cuequivariance-ops-torch-cu13 # or whichever one you need for your cuda version
+```
+
+## RxnFP
+
+### Conda
+```
+conda create -n rxnfp --channel conda-forge python=3.8 -y
+conda activate rxnfp
+conda install -c rdkit rdkit=2020.03.3 -y
+conda install -c tmap tmap -y
+pip install rxnfp
+pip install numpy==1.23
+pip install rdkit
+pip install sciutil
+
+```
+
+## ProteInfer
+This one requires installing the whole folder:
+
+### Conda
+```
+# Proteinfer
+conda create --name proteinfer -c conda-forge python=3.7.12 -y
+conda activate proteinfer
+pip3 install -r proteinfer_requirements.txt
+
+git clone https://github.com/google-research/proteinfer
+cd proteinfer
+python3 install_models.py
+
+```
+
+## CARE/CREEP
+
+Again this requires the folder to be installed
+### Conda
+```
+# CARE processing
+conda create -n CARE_processing python=3.8 -y
+conda activate CARE_processing
+conda install -c mamba-forge -c bioconda mmseqs2 -y
+conda install -c rdkit rdkit=2020.03.3 -y
+pip install -r care_requirements.txt
+
+# CREEP environment
+git clone git@github.com:jsunn-y/CARE.git
+cd CARE/CREEP
+conda create -n CREEP python=3.8
+# Doesn't like working with conda init
+mamba_BASE=$(conda info --base)
+source $mamba_BASE/etc/profile.d/conda.sh
+conda activate CREEP
+#we recommend installing this way so that torch is compatible with your GPU and your version of CUDA
+pip install pandas torch==2.2.0 transformers==4.39.1 sentencepiece
+pip install -e .
+```
+
+## CLEAN
+
+### Conda
+clean_requirements.txt is located in the `enzymetk/conda_envs` folder.
+```
+# Clean
+git clone https://github.com/tttianhao/CLEAN.git
+# Also install porechop
+conda create -n clean python==3.10.4 -y
+# Doesn't like working with conda init
+CONDA_BASE=$(conda info --base)
+source $CONDA_BASE/etc/profile.d/conda.sh
+conda activate clean
+pip install -r clean_requirements.txt
+# If you have CPU you need to install the following:
+# conda install pytorch==1.11.0 cpuonly -c pytorch
+conda install pytorch==1.11.0 cudatoolkit=11.3 -c pytorch -y
+pip install setuptools
+# Finally move into the directory and install the dependencies
+cd CLEAN/app/
+python build.py install
+git clone https://github.com/facebookresearch/esm.git
+mkdir data/esm_data
+
 ```
