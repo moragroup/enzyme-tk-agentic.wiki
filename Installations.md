@@ -7,6 +7,12 @@ reaction_similarity
 substrate_similarity
 
 ```
+
+## ESM2
+
+## ESM3
+Believe it or not they need different ones...
+
 ## Squidly
 
 ### Either venv or conda
