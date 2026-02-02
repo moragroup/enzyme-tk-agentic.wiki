@@ -10,6 +10,10 @@ substrate_similarity
 
 ## ESM2
 
+```
+pip install fair-esm
+```
+
 ## ESM3
 Believe it or not they need different ones...
 
