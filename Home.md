@@ -1,1 +1,1 @@
-Welcome to the enzyme-tk wiki!
+See the side bar for all installations and running each tool :) 
