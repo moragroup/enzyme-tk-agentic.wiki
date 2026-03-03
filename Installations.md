@@ -28,7 +28,7 @@ squidly install # Installs models
 
 ```
 # Metagenomics
-conda create -n metagenomics -c conda-forge python=3.10.14 -y
+conda create -n metagenomics -c conda-forge python=3.10.14 pip -y
 conda activate metagenomics
 conda install -c conda-forge -c bioconda -c defaults prokka -y
 conda install -c conda-forge -c bioconda mmseqs2 -y
@@ -84,6 +84,12 @@ chmod +x clustalo
 echo export PATH=$PATH:$PWD/bin >> ~/.bashrc 
 source ~/.bashrc
 ```
+or Conda 
+##
+```
+conda install bioconda::clustalo
+```
+
 ## unimol
 
 ### Venv
@@ -101,7 +107,7 @@ uv pip install huggingface_hub
 
 ### Conda
 ```
-conda create -n unimol --channel conda-forge python=3.11 -y
+conda create -n unimol --channel conda-forge python=3.11 pip -y
 conda activate unimol
 pip install unimol_tools
 pip install huggingface_hub
@@ -110,7 +116,7 @@ pip install huggingface_hub
 
 ## Boltz2 and Chai use the same docko env
 ```
-conda  create --name docko python=3.10.14 -y
+conda  create --name docko python=3.10.14 pip -y
 conda activate docko
 conda install -c conda-forge pdbfixer -y
 conda config --env --add channels conda-forge
@@ -119,13 +125,15 @@ pip install docko
 pip install cuequivariance
 pip install cuequivariance-torch
 pip install cuequivariance-ops-torch-cu13 # or whichever one you need for your cuda version
+pip install --upgrade click
+pip install enzymetk
 ```
 
 ## RxnFP
 
 ### Conda
 ```
-conda create -n rxnfp --channel conda-forge python=3.8 -y
+conda create -n rxnfp --channel conda-forge python=3.8 pip -y
 conda activate rxnfp
 conda install -c rdkit rdkit=2020.03.3 -y
 conda install -c tmap tmap -y
