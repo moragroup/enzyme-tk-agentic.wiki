@@ -144,6 +144,24 @@ pip install sciutil
 
 ```
 
+### Note on "new" servers that cuda versions don't work with python3.8...
+For you please use the dist I made in the "dists" folder. Download that then run 
+
+```
+conda create -n rxnfp --channel conda-forge python=3.10 pip -y
+conda activate rxnfp
+conda install -c rdkit rdkit=2020.03.3 -y
+conda install -c tmap tmap -y
+pip install setuptools==68.2.2 # for installing from git - doesn't install from pip as was never updated
+conda install matplotlib freetype -c conda-forge -y # need this for 
+pip install dist/rxnfp.tar.gz # Make sure you downloaded this from enzymetk
+pip install transformers==4.30 
+pip install rdkit
+pip install sciutil
+pip install torch --index-url https://download.pytorch.org/whl/cu130
+pip install enzymetk
+```
+
 ## ProteInfer
 This one requires installing the whole folder:
 
