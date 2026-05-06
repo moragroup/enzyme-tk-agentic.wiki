@@ -7,6 +7,10 @@ reaction_similarity
 substrate_similarity
 
 ```
+## Note on ESM2 and ESM3: 
+
+They conflict with eachother so choose 1 and stick with it!
+If you get this error: "ImportError: cannot import name 'Alphabet' from 'esm' (/mnt/nfs/vol8t/home/amora/.conda/envs/enzymetk/lib/python3.10/site-packages/esm/__init__.py)" basically means you are trying to run esm2 but esm3 is installed. 
 
 ## ESM2
 
