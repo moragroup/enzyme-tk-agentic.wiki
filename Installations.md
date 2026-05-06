@@ -17,6 +17,10 @@ pip install fair-esm
 ## ESM3
 Believe it or not they need different ones...
 
+```
+pip install esm
+```
+
 ## Squidly
 
 ### Either venv or conda
