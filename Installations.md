@@ -15,12 +15,14 @@ pip install fair-esm
 ```
 
 ## ESM3
+<img width="1086" height="198" alt="Screenshot 2026-05-06 at 17 32 45" src="https://github.com/user-attachments/assets/4da9e771-2cc6-4402-ad85-eaa3ceeb13db" />
+
 Believe it or not they need different ones...
 
 ```
 pip install esm
 ```
-You'll also need to make an access token on huggingface: https://huggingface.co/EvolutionaryScale/esm3-sm-open-v1 to be able to access the model because it is not open source (for the one we used)
+You'll also need to make an access token on huggingface: https://huggingface.co/EvolutionaryScale/esm3-sm-open-v1 to be able to access the model because it is not open source (for the one we used). You'll get a prompt like the above.
 
 ## Squidly
 
