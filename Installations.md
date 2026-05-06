@@ -20,6 +20,7 @@ Believe it or not they need different ones...
 ```
 pip install esm
 ```
+You'll also need to make an access token on huggingface: https://huggingface.co/EvolutionaryScale/esm3-sm-open-v1 to be able to access the model because it is not open source (for the one we used)
 
 ## Squidly
 
