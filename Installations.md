@@ -12,6 +12,11 @@ substrate_similarity
 They conflict with eachother so choose 1 and stick with it!
 If you get this error: "ImportError: cannot import name 'Alphabet' from 'esm' (/mnt/nfs/vol8t/home/amora/.conda/envs/enzymetk/lib/python3.10/site-packages/esm/__init__.py)" basically means you are trying to run esm2 but esm3 is installed. 
 
+You may also want to consider filtering out very long sequences: e.g. 
+```
+df = df[df[seq_col].str.len() < 2000] 
+df = df[df[seq_col].str.len() > 100]  
+```
 ## ESM2
 
 ```
