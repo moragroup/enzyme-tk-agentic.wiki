@@ -143,6 +143,7 @@ pip install cuequivariance-torch
 pip install cuequivariance-ops-torch-cu13 # or whichever one you need for your cuda version
 pip install --upgrade click
 pip install enzymetk
+pip install pdbfixer
 ```
 
 ## RxnFP
