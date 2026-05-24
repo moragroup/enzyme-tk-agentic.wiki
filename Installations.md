@@ -171,7 +171,7 @@ conda install -c rdkit rdkit=2020.03.3 -y
 conda install -c tmap tmap -y
 pip install setuptools==68.2.2 # for installing from git - doesn't install from pip as was never updated
 conda install matplotlib freetype -c conda-forge -y # need this for 
-pip install dist/rxnfp.tar.gz # Make sure you downloaded this from enzymetk
+pip install software_dists/rxnfp.tar.gz # Make sure you downloaded this from enzymetk
 pip install transformers==4.30 
 pip install rdkit
 pip install sciutil
@@ -179,6 +179,37 @@ pip install torch --index-url https://download.pytorch.org/whl/cu130
 pip install enzymetk
 ```
 
+## If you still have problems with rxnfp try this 
+```
+# 1. Extract the tarball
+tar -xzf software_dists/rxnfp-0.1.0.tar.gz
+cd rxnfp-0.1.0
+
+# 2. Strip out the pkg_resources and version check from setup.py
+python -c "
+with open('setup.py', 'r') as f:
+    lines = f.readlines()
+with open('setup.py', 'w') as f:
+    for line in lines:
+        if 'pkg_resources' in line or 'parse_version(setuptools' in line:
+            continue
+        f.write(line)
+"
+
+# 3. Unpin the old scipy, scikit-learn, and matplotlib requirements in settings.ini
+python -c "
+with open('settings.ini', 'r') as f:
+    content = f.read()
+content = content.replace('scipy==1.4.1', 'scipy')
+content = content.replace('scikit-learn==0.23.1', 'scikit-learn')
+content = content.replace('matplotlib==3.2.2', 'matplotlib')
+with open('settings.ini', 'w') as f:
+    f.write(content)
+"
+
+# 4. Install the package from the modified folder
+pip install .
+```
 ## ProteInfer
 This one requires installing the whole folder:
 
