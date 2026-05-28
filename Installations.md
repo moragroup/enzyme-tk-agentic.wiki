@@ -144,6 +144,8 @@ pip install cuequivariance-ops-torch-cu13 # or whichever one you need for your c
 pip install --upgrade click
 pip install enzymetk
 pip install pdbfixer
+pip install "click>=8.2.0"
+pip install transformers
 ```
 
 ## RxnFP
